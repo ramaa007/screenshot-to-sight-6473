@@ -8,7 +8,7 @@ import { HeroVisual } from "./HeroVisual";
 const HEADLINE = ["We Create Digital", "Experiences That", "Move Businesses"] as const;
 
 function offset(element: Element, key: "fx" | "fy") {
-  return Number((element as SVGElement).dataset[key] ?? 0);
+  return Number(element.getAttribute(`data-${key}`) ?? 0);
 }
 
 export function Hero() {
@@ -63,7 +63,7 @@ export function Hero() {
     // Pointer depth, only for devices with a precise pointer.
     if (!window.matchMedia("(pointer: fine)").matches) return;
     const layers = q("[data-depth]").map((layer) => {
-      const depth = Number((layer as SVGElement).dataset["depth"] ?? 1);
+      const depth = Number(layer.getAttribute("data-depth") ?? 1);
       return {
         depth,
         x: gsap.quickTo(layer, "x", { duration: 1.4, ease: "power3.out" }),
